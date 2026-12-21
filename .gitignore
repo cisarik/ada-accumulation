@@ -1,0 +1,24 @@
+# Local environment files at any depth
+.env
+.env.*
+!.env.example
+
+# Reserved local workspace and private material
+/.local/
+/secrets/
+
+# Stray root-level keys and certificates
+/*.key
+/*.pem
+
+# Root-level databases and sidecars
+/*.db
+/*.db-*
+/*.sqlite
+/*.sqlite-*
+/*.sqlite3
+/*.sqlite3-*
+
+# Root-level logs and backups
+/*.log
+/*.bak
