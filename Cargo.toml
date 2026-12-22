@@ -1,0 +1,30 @@
+[package]
+name = "ada-accumulation"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.99"
+description = "Local-first Kraken Spot closed-candle chart viewer (ADA/EUR, BTC/EUR)"
+publish = false
+
+[[bin]]
+name = "ada-accumulation"
+path = "src/main.rs"
+
+# Only the six approved direct crates. Everything else in Cargo.lock is a
+# transitive dependency of these.
+[dependencies]
+# macOS-only product: the Linux-only defaults (x11, gtk, dbus) are not needed.
+tao = { version = "0.38", default-features = false, features = ["rwh_06"] }
+wry = { version = "0.58", default-features = false }
+tokio = { version = "1", default-features = false, features = [
+    "rt",
+    "time",
+    "sync",
+    "signal",
+    "macros",
+] }
+# rustls-based TLS only: no OpenSSL, no cookie store, no system-proxy discovery,
+# no charset/http2 extras. Redirects and retries are disabled in code.
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+serde = { version = "1", default-features = false, features = ["derive", "std"] }
+serde_json = "1"

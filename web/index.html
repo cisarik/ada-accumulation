@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<!-- @@CSP@@ -->
+<title>Ada Accumulation — Kraken Spot closed candles</title>
+<style>
+:root { color-scheme: dark; --bg: #0c0e13; --panel: #11141b; --line: #222836; --text: #e6e9ef; --muted: #7d8698; --up: #16c784; --down: #ea3943; --warn: #f5a524; --mono: ui-monospace, Menlo, monospace; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px system-ui, -apple-system, sans-serif; }
+body { display: flex; flex-direction: column; height: 100vh; }
+header { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+h1 { font-size: 15px; margin: 0; font-weight: 600; }
+h1 small { color: var(--muted); font-weight: 400; margin-left: 8px; }
+label { color: var(--muted); font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+select, button { background: #161a22; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font: inherit; }
+#refresh { background: #1b2130; border-color: #313a4d; cursor: pointer; }
+#banner { display: none; padding: 8px 14px; font-size: 13px; border-bottom: 1px solid var(--line); background: #2a1418; color: #ffd7db; }
+#banner.show { display: block; }
+#banner.retained { background: #3a2a10; color: #ffe3b3; }
+#banner.info { background: #101828; color: #cfe0ff; }
+#banner strong { font-weight: 700; }
+#summary { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 8px 14px; font: 12px var(--mono); color: var(--muted); background: var(--panel); border-bottom: 1px solid var(--line); }
+#summary b { color: var(--text); font-weight: 600; }
+#summary .closed { color: var(--text); }
+#summary .flag { color: var(--warn); font-weight: 600; }
+main { flex: 1; display: flex; min-height: 0; }
+#chartWrap { flex: 1; position: relative; min-width: 0; }
+#chart { display: block; width: 100%; height: 100%; }
+#inspector { width: 300px; overflow: auto; padding: 12px 14px; border-left: 1px solid var(--line); background: var(--panel); font: 13px var(--mono); }
+#inspector h2 { font: 600 12px system-ui; color: var(--muted); margin: 0 0 8px; letter-spacing: 0.04em; text-transform: uppercase; }
+#inspector dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+#inspector dt { color: var(--muted); }
+#inspector dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.badge { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.badge.zero { background: #2a3040; color: #cfd6e4; }
+.badge.gap { background: #3a2a10; color: #ffe3b3; }
+.badge.pinned { background: #10331f; color: #8ef0bf; }
+footer { padding: 6px 14px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); background: var(--panel); }
+#notices { display: none; padding: 10px 14px; max-height: 40vh; overflow: auto; border-top: 1px solid var(--line); background: var(--panel); }
+#notices.show { display: block; }
+#notices pre { white-space: pre-wrap; font: 11px var(--mono); color: var(--muted); margin: 6px 0 0; }
+#noticesToggle { font-size: 11px; padding: 3px 8px; }
+@media (max-width: 900px) { #inspector { width: 220px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ada Accumulation <small>Kraken Spot closed candles</small></h1>
+  <label>Market
+    <select id="market">
+      <option value="ADA" selected>ADA/EUR (Primary)</option>
+      <option value="BTC">BTC/EUR (Context)</option>
+    </select>
+  </label>
+  <label>Interval
+    <select id="interval">
+      <option value="1D" selected>1D</option>
+      <option value="4H">4H</option>
+    </select>
+  </label>
+  <button id="refresh" type="button">Refresh</button>
+  <button id="noticesToggle" type="button">Third-Party Notices</button>
+</header>
+<div id="banner" role="status" aria-live="polite"></div>
+<div id="summary">
+  <span>Source <b>Kraken Spot public OHLC</b></span>
+  <span class="closed" id="cutoff"></span>
+  <span id="lastClosed"></span>
+  <span id="fetched"></span>
+  <span class="flag" id="flag"></span>
+</div>
+<main>
+  <div id="chartWrap"><canvas id="chart"></canvas></div>
+  <aside id="inspector" aria-live="polite"></aside>
+</main>
+<footer>Memory-only: nothing from Kraken is written to disk. Manual refresh only; no polling.</footer>
+<section id="notices" aria-label="Third-Party Notices">
+  <div>Chart renderer derived from OpenTick (Copyright (c) 2026 RitOnchain), MIT License:</div>
+  <pre id="mitNotice"><!-- @@LICENSE@@ --></pre>
+</section>
+<!-- @@SCRIPT:chart.js@@ -->
+<!-- @@SCRIPT:app.js@@ -->
+</body>
+</html>

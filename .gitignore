@@ -22,3 +22,6 @@
 # Root-level logs and backups
 /*.log
 /*.bak
+
+# Rust build output
+/target/
